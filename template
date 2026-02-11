@@ -1,0 +1,114 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long
+#define endl '\n'
+#define fast ios_base::sync_with_stdio(false); cin.tie(0);
+#define t_case int t; cin>>t; while(t--)
+const ll N = (ll) 2e5+5;
+ll row[N],col[N];
+ll dp[5005][5005];
+#define LOL int n; cin>>t;
+const ll int MOD =998244353;
+ll a,b,n,cnt;
+void solve()
+{
+int n;
+
+
+}
+
+void Cf()
+{
+    int t,n,m,i,q[200005];
+    map<int,int>f;
+
+    string s;
+    cin>>n>>s;
+    s=" "+s;
+    for(i=1; i<=n; i++)
+    {
+        q[i]=q[i-1]+(s[i]=='a')-(s[i]=='b');
+    }
+    f.clear();
+    f[0]=0;
+    m=INT_MAX;
+    for(i=1; i<=n; i++)
+    {
+        f[q[i]]=i;
+        if(f.count(q[i]-q[n]))
+        {
+            m=min(m,i-f[q[i]-q[n]]);
+        }
+    }
+    if(m==n)
+    {
+        m=-1;
+    }
+    cout<<m<<'\n';
+}
+
+void presentORnot()
+{
+    int n,need;
+    cin>>n>>need;
+    vector<int>a(n);
+    for(int i=0; i<n; i++)
+    {
+        cin>>a[i];
+    }
+    sort(a.begin(), a.end());
+    int f = binary_search(a.begin(), a.end(),need);
+    cout<<f<<endl;
+}
+
+void Binary_srch()
+{
+    int n,need;
+    cin>>n>>need;
+    vector<int>a(n);
+    for(int i=0; i<n; i++)
+    {
+        cin>>a[i];
+    }
+
+    sort(a.begin(),a.end());
+
+    int left=0,right=n-1;
+    int ans=-1;
+
+    while(left<=right)
+    {
+        int mid=left+(right-left)/2;
+
+        if(a[mid]==need)
+        {
+            ans=mid;
+            break;
+        }
+        else if(a[mid]<need)
+        {
+            left=mid+1;
+        }
+        else
+        {
+            right=mid-1;
+        }
+    }
+
+    if(ans!=-1)
+    {
+        cout<<ans<<endl;
+    }
+    else
+    {
+        cout<<"-1"<<endl;
+    }
+}
+
+int32_t main()
+{
+    fast
+    t_case
+    solve();
+    return 0;
+}
